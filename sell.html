@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>New Product</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dark">
+
+<a href="index.html" class="back">← Back</a>
+
+<section class="sell-container">
+  <div class="sell-card">
+    <h2>✨ New Product</h2>
+
+    <input type="text" id="title" placeholder="Product title" />
+    <input type="text" id="image" placeholder="Image URL" />
+    <textarea id="description" placeholder="Description"></textarea>
+
+    <button class="primary-btn" onclick="createProduct()">Create Product</button>
+  </div>
+</section>
+
+<script>
+function createProduct() {
+  const title = document.getElementById("title").value;
+  const image = document.getElementById("image").value;
+  const description = document.getElementById("description").value;
+
+  if (!title || !image || !description) {
+    alert("Please fill all fields");
+    return;
+  }
+
+  const product = { title, image, description };
+
+  let products = JSON.parse(localStorage.getItem("products")) || [];
+  products.push(product);
+  localStorage.setItem("products", JSON.stringify(products));
+
+  window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>
